@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Mithu! 💗</title>
+
+  <!-- Google Fonts: Gochi Hand, Amatic SC, Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Gochi+Hand&family=Quicksand:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Global Confetti & Floating Hearts Layer -->
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <!-- Optional Background Music (off by default) -->
+  <!-- Place your MP3 at audio/song.mp3 -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="audio/song.mp3" type="audio/mpeg" />
+  </audio>
+  <button
+    class="music-toggle"
+    id="musicToggle"
+    type="button"
+    aria-label="Toggle background music"
+    title="Play or pause music"
+  >
+    <span class="music-icon" aria-hidden="true">🎵</span>
+    <span class="music-text" id="musicText">Music: Off</span>
+  </button>
+
+  <!-- Gingham Viewport Wrapper -->
+  <main class="gingham-stage">
+    <!-- Big Cream Paper Card with Wavy Hand-Drawn Dark Red Border -->
+    <div class="story-card" id="storyCard">
+      <!-- Wavy hand-drawn SVG border overlay -->
+      <svg
+        class="wavy-border-svg"
+        viewBox="0 0 1000 700"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M 48,14
+             Q 130,6 210,13 T 380,12 T 550,14 T 730,11 T 952,15
+             Q 986,18 987,56
+             Q 993,160 986,260 T 988,450 T 985,644
+             Q 983,684 946,686
+             Q 830,692 710,685 T 490,688 T 270,684 T 52,687
+             Q 16,684 14,644
+             Q 8,520 15,400 T 12,210 T 15,56
+             Q 17,18 48,14 Z"
+          fill="none"
+          stroke="#A62626"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <!-- ==================== SCREEN 1: WELCOME ==================== -->
+      <section class="screen active" id="screen-1" data-screen="1">
+        <!-- Dark-red speech bubble -->
+        <div class="speech-bubble">
+          <h1 class="bubble-title" id="welcomeTitle">Hello Mithu!</h1>
+          <p class="bubble-sub">I made this especially for you 💗</p>
+        </div>
+
+        <!-- Bouncing Pink Gift Box -->
+        <div class="gift-stage">
+          <div class="pink-gift" id="welcomeGift">
+            <div class="gift-lid-wrap">
+              <div class="gift-bow-top">
+                <span class="bow-ear left"></span>
+                <span class="bow-ear right"></span>
+                <span class="bow-center"></span>
+              </div>
+              <div class="gift-lid-box">
+                <div class="ribbon-v"></div>
+              </div>
+            </div>
+            <div class="gift-body-box">
+              <div class="ribbon-v"></div>
+              <div class="ribbon-h"></div>
+              <span class="gift-front-heart" aria-hidden="true">❤️</span>
+            </div>
+          </div>
+
+          <button class="pill-btn" id="openGiftBtn" type="button">
+            <span data-btn-label="openGift">Click To Open</span>
+            <span class="btn-sticker">🎁</span>
+          </button>
+        </div>
+
+        <!-- Corner Cat Stickers -->
+        <img
+          class="sticker sticker-bl wobble"
+          src="stickers/cat1.png"
+          data-fallback="cat1"
+          alt="Cool cat in sunglasses"
+        />
+        <img
+          class="sticker sticker-br float-slow"
+          src="stickers/cat2.png"
+          data-fallback="cat2"
+          alt="Cute kitten with pink bow and tulips"
+        />
+      </section>
+
+      <!-- ==================== SCREEN 2: READY? ==================== -->
+      <section class="screen" id="screen-2" data-screen="2">
+        <h2 class="amatic-heading upper-half">Are You Ready For A Little Surprise??</h2>
+
+        <!-- Triangle button layout -->
+        <div class="triangle-buttons">
+          <div class="triangle-top-row">
+            <button class="pill-btn go-next" data-next="3" type="button">
+              <span data-btn-label="ready1">Yes</span>
+              <span class="btn-sticker">🧸</span>
+            </button>
+            <button class="pill-btn go-next" data-next="3" type="button">
+              <span data-btn-label="ready2">Of Course</span>
+              <span class="btn-sticker">🦄</span>
+            </button>
+          </div>
+          <div class="triangle-bottom-row">
+            <button class="pill-btn go-next" data-next="3" type="button">
+              <span data-btn-label="ready3">Definetly</span>
+              <span class="btn-sticker">🐱</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Corner Cat Stickers -->
+        <img
+          class="sticker sticker-tl wobble"
+          src="stickers/cat3.png"
+          data-fallback="cat3"
+          alt="Cat in maroon cap holding tulips"
+        />
+        <img
+          class="sticker sticker-br float-slow"
+          src="stickers/cat4.png"
+          data-fallback="cat4"
+          alt="Blushing cat pointing at cheeks"
+        />
+      </section>
+
+      <!-- ==================== SCREEN 3: HOW MUCH I LIKE YOU ==================== -->
+      <section class="screen" id="screen-3" data-screen="3">
+        <div class="paw-heart-header">
+          <span class="deco-bow left" aria-hidden="true">🎀</span>
+          <img
+            class="inline-cat-sticker wobble"
+            src="stickers/cat5.jpg"
+            data-fallback="cat5"
+            alt="Kitten making a heart with paws"
+          />
+          <span class="deco-bow right" aria-hidden="true">🎀</span>
+        </div>
+
+        <h2 class="amatic-heading uppercase">DO YOU KNOW HOW MUCH I LIKE YOU ??</h2>
+
+        <div class="three-btn-cluster">
+          <div class="cluster-row">
+            <button class="pill-btn go-next" data-next="4" type="button">
+              <span data-btn-label="like1">VERY</span>
+              <span class="btn-sticker">⭐</span>
+            </button>
+            <button class="pill-btn go-next" data-next="4" type="button">
+              <span data-btn-label="like2">A LOTT</span>
+              <span class="btn-sticker">⭐</span>
+            </button>
+          </div>
+          <div class="cluster-row">
+            <button class="pill-btn go-next" data-next="4" type="button">
+              <span data-btn-label="like3">INFINITE</span>
+              <span class="btn-sticker">🧸</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 4: WHAT I LIKE MOST ==================== -->
+      <section class="screen" id="screen-4" data-screen="4">
+        <h2 class="amatic-heading uppercase">YOU KNOW WHAT I LIKE THE MOST?</h2>
+
+        <button class="pill-btn pill-btn-lg go-next" data-next="5" type="button">
+          <span data-btn-label="knowMost">Click to know!</span>
+          <span class="btn-sticker">💗</span>
+        </button>
+
+        <!-- Corner Stickers -->
+        <img
+          class="sticker sticker-bl wobble"
+          src="stickers/cat6.png"
+          data-fallback="cat6"
+          alt="Blushing kitten with bows"
+        />
+
+        <div class="sticker-hearts-wrap sticker-br">
+          <div class="loop-hearts" aria-hidden="true">
+            <span>❤️</span>
+            <span>💖</span>
+            <span>❤️</span>
+          </div>
+          <img
+            class="sticker-inner float-slow"
+            src="stickers/cat7.png"
+            data-fallback="cat7"
+            alt="Wide-eyed orange kitten"
+          />
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 5: YOUR BEAUTIFUL SMILE ==================== -->
+      <section class="screen" id="screen-5" data-screen="5">
+        <h2 class="amatic-heading uppercase top-heading">YOUR BEAUTIFUL SMILE !</h2>
+
+        <div class="smile-layout">
+          <div class="smile-left-col">
+            <img
+              class="grumpy-cat-sticker wobble"
+              src="stickers/cat8.jpg"
+              data-fallback="cat8"
+              alt="Grumpy orange cat pointing"
+            />
+            <button class="pill-btn pill-btn-sm go-next" data-next="6" type="button">
+              <span data-btn-label="smileNext">Next</span>
+              <span class="btn-sticker">👉</span>
+            </button>
+          </div>
+
+          <div class="smile-photo-frame" id="smilePhotoFrame">
+            <img
+              id="photo1Img"
+              src="images/photo1.jpg"
+              alt="Her beautiful smile"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 6: HOW I FEEL FOR YOU ==================== -->
+      <section class="screen" id="screen-6" data-screen="6">
+        <div class="feel-layout">
+          <!-- Left: Heading + Polaroid + click me -->
+          <div class="feel-left">
+            <h2 class="handwritten-heading">How I feel for you!</h2>
+
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrap">
+                <img
+                  id="photo2Img"
+                  src="images/photo2.jpg"
+                  alt="Full-length photo of Mithu"
+                />
+              </div>
+              <div class="polaroid-bottom-row">
+                <span class="polaroid-bow" aria-hidden="true">🎀</span>
+                <button class="pill-btn pill-btn-sm" id="revealLetterBtn" type="button">
+                  <span data-btn-label="clickMe">click me</span>
+                  <span class="btn-sticker">💌</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Heart divider + Torn Parchment Love Letter -->
+          <div class="feel-right">
+            <div class="hearts-dots-row" aria-hidden="true">
+              <span>💗</span><span class="dot">•</span>
+              <span>💗</span><span class="dot">•</span>
+              <span>💗</span><span class="dot">•</span>
+              <span>💗</span>
+            </div>
+
+            <div class="parchment-wrap" id="parchmentWrap">
+              <div class="parchment-paper" id="parchmentPaper">
+                <div class="letter-lines" id="letterLines"></div>
+              </div>
+              <button
+                class="pill-btn pill-btn-sm next-after-letter hidden-btn go-next"
+                id="letterNextBtn"
+                data-next="7"
+                type="button"
+              >
+                <span data-btn-label="letterNext">Next</span>
+                <span class="btn-sticker">✨</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 7: FINAL HAPPY BIRTHDAY ==================== -->
+      <section class="screen" id="screen-7" data-screen="7">
+        <div class="final-header">
+          <div class="watercolor-hearts" aria-hidden="true">
+            <span class="wc-heart h1">💗</span>
+            <span class="wc-heart h2">💖</span>
+          </div>
+          <h2 class="final-heading">Happy Birthday</h2>
+        </div>
+
+        <div class="final-layout">
+          <!-- Photo framed with hand-drawn pink floral vine SVG -->
+          <div class="floral-frame-wrap">
+            <img
+              id="photo3Img"
+              class="final-photo"
+              src="images/photo3.jpg"
+              alt="Birthday girl Mithu"
+            />
+            <svg class="floral-vine-svg" viewBox="0 0 320 360" aria-hidden="true">
+              <!-- Vine stems -->
+              <path
+                d="M 24,42 Q 12,180 26,318 M 296,42 Q 308,180 294,318 M 40,22 Q 160,10 280,24 M 40,338 Q 160,350 280,336"
+                fill="none"
+                stroke="#7FB069"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <!-- Leaves -->
+              <ellipse cx="20" cy="110" rx="10" ry="5" transform="rotate(-35 20 110)" fill="#8FC977" />
+              <ellipse cx="22" cy="235" rx="10" ry="5" transform="rotate(30 22 235)" fill="#8FC977" />
+              <ellipse cx="300" cy="125" rx="10" ry="5" transform="rotate(35 300 125)" fill="#8FC977" />
+              <ellipse cx="298" cy="245" rx="10" ry="5" transform="rotate(-30 298 245)" fill="#8FC977" />
+              <ellipse cx="115" cy="18" rx="9" ry="5" transform="rotate(-15 115 18)" fill="#8FC977" />
+              <ellipse cx="215" cy="342" rx="9" ry="5" transform="rotate(15 215 342)" fill="#8FC977" />
+              <!-- Pink blossoms -->
+              <g transform="translate(26,34)">
+                <circle cx="0" cy="-8" r="7" fill="#FFA0A8" />
+                <circle cx="8" cy="0" r="7" fill="#FFB8C0" />
+                <circle cx="0" cy="8" r="7" fill="#FFA0A8" />
+                <circle cx="-8" cy="0" r="7" fill="#FFB8C0" />
+                <circle cx="0" cy="0" r="4.5" fill="#FFE066" />
+              </g>
+              <g transform="translate(294,36)">
+                <circle cx="0" cy="-8" r="7" fill="#FFA0A8" />
+                <circle cx="8" cy="0" r="7" fill="#FFB8C0" />
+                <circle cx="0" cy="8" r="7" fill="#FFA0A8" />
+                <circle cx="-8" cy="0" r="7" fill="#FFB8C0" />
+                <circle cx="0" cy="0" r="4.5" fill="#FFE066" />
+              </g>
+              <g transform="translate(26,326)">
+                <circle cx="0" cy="-8" r="7" fill="#FFA0A8" />
+                <circle cx="8" cy="0" r="7" fill="#FFB8C0" />
+                <circle cx="0" cy="8" r="7" fill="#FFA0A8" />
+                <circle cx="-8" cy="0" r="7" fill="#FFB8C0" />
+                <circle cx="0" cy="0" r="4.5" fill="#FFE066" />
+              </g>
+              <g transform="translate(294,324)">
+                <circle cx="0" cy="-8" r="7" fill="#FFA0A8" />
+                <circle cx="8" cy="0" r="7" fill="#FFB8C0" />
+                <circle cx="0" cy="8" r="7" fill="#FFA0A8" />
+                <circle cx="-8" cy="0" r="7" fill="#FFB8C0" />
+                <circle cx="0" cy="0" r="4.5" fill="#FFE066" />
+              </g>
+              <g transform="translate(160,16)">
+                <circle cx="0" cy="-6" r="5.5" fill="#FF8FA3" />
+                <circle cx="6" cy="0" r="5.5" fill="#FFB8C0" />
+                <circle cx="0" cy="6" r="5.5" fill="#FF8FA3" />
+                <circle cx="-6" cy="0" r="5.5" fill="#FFB8C0" />
+                <circle cx="0" cy="0" r="3.5" fill="#FFE066" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Party cat with cake and tulips -->
+          <div class="final-right">
+            <img
+              class="party-cat-sticker float-slow"
+              src="stickers/cat9.jpg"
+              data-fallback="cat9"
+              alt="Party cat holding cake and tulips"
+            />
+            <button class="pill-btn" id="replayBtn" type="button">
+              <span data-btn-label="replay">Replay</span>
+              <span class="btn-sticker">🔁</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
