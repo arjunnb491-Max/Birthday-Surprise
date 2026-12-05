@@ -32,7 +32,7 @@ const BUTTON_LABELS = {
   smileNext: "Next",
   clickMe: "click me",
   letterNext: "Next",
-  replay: "Replay",
+  signatureBtn: "With Love",
 };
 
 /* ============================================================
@@ -236,10 +236,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 450 + lines.length * 240);
   });
 
-  // 6. Screen 7: Replay button -> back to Screen 1 & reset state
+  // 6. Screen 7: "With Love" button -> Apple-style "By Adhil" animation
+  const signatureBtn = document.getElementById("signatureBtn");
+  const adhilOverlay = document.getElementById("adhilOverlay");
   const replayBtn = document.getElementById("replayBtn");
+
+  signatureBtn.addEventListener("click", () => {
+    playSoftClick();
+    adhilOverlay.classList.add("show");
+    adhilOverlay.setAttribute("aria-hidden", "false");
+    launchCelebration(28);
+  });
+
+  // Replay inside overlay -> back to Screen 1 & reset state
   replayBtn.addEventListener("click", () => {
     playSoftClick();
+    adhilOverlay.classList.remove("show");
+    adhilOverlay.setAttribute("aria-hidden", "true");
     welcomeGift.classList.remove("shake-open");
     letterRevealed = false;
     parchmentPaper.classList.remove("revealed");

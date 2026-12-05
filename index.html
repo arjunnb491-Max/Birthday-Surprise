@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Gochi+Hand&family=Quicksand:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Gochi+Hand&family=Quicksand:wght@600;700&family=Sacramento&display=swap"
     rel="stylesheet"
   />
 
@@ -381,11 +381,30 @@
               data-fallback="cat9"
               alt="Party cat holding cake and tulips"
             />
-            <button class="pill-btn" id="replayBtn" type="button">
-              <span data-btn-label="replay">Replay</span>
-              <span class="btn-sticker">🔁</span>
+            <button class="pill-btn" id="signatureBtn" type="button">
+              <span data-btn-label="signatureBtn">With Love</span>
+              <span class="btn-sticker">💌</span>
             </button>
           </div>
+        </div>
+
+        <!-- Apple-style "hello" cursive stroke-draw overlay for "By Adhil" -->
+        <div class="adhil-overlay" id="adhilOverlay" aria-hidden="true">
+          <svg class="adhil-svg" viewBox="0 0 600 180" role="img" aria-label="By Adhil">
+            <text
+              x="50%"
+              y="58%"
+              text-anchor="middle"
+              dominant-baseline="middle"
+              class="adhil-script"
+            >
+              By Adhil
+            </text>
+          </svg>
+          <button class="pill-btn pill-btn-sm adhil-replay" id="replayBtn" type="button">
+            <span>Replay</span>
+            <span class="btn-sticker">🔁</span>
+          </button>
         </div>
       </section>
     </div>

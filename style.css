@@ -848,6 +848,90 @@ body {
   filter: drop-shadow(0 8px 14px rgba(74, 28, 28, 0.18));
 }
 
+/* ==================== APPLE-STYLE "BY ADHIL" OVERLAY ==================== */
+.adhil-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  background: rgba(241, 233, 214, 0.96);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.adhil-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.adhil-svg {
+  width: min(520px, 90%);
+  height: auto;
+  overflow: visible;
+}
+
+.adhil-script {
+  font-family: "Sacramento", cursive;
+  font-size: 112px;
+  font-weight: 400;
+  fill: transparent;
+  stroke: var(--deep-red);
+  stroke-width: 2.4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+}
+
+.adhil-overlay.show .adhil-script {
+  animation:
+    drawSignature 2.4s cubic-bezier(0.37, 0, 0.63, 1) forwards,
+    fillSignature 0.7s ease 2s forwards;
+}
+
+@keyframes drawSignature {
+  0% {
+    stroke-dashoffset: 900;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fillSignature {
+  0% {
+    fill: transparent;
+    transform: scale(1);
+  }
+  60% {
+    fill: var(--deep-red);
+    transform: scale(1.03);
+  }
+  100% {
+    fill: var(--deep-red);
+    transform: scale(1);
+  }
+}
+
+.adhil-replay {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease 2.6s, transform 0.5s ease 2.6s;
+}
+
+.adhil-overlay.show .adhil-replay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* ==================== CONFETTI & HEARTS LAYER ==================== */
 .confetti-layer {
   position: fixed;
