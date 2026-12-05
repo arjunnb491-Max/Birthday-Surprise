@@ -6,7 +6,7 @@
 const HER_NAME = "Mithu";
 
 const PHOTO_PATHS = {
-  photo1: "images/photo1.jpg", // Screen 5: Your Beautiful Smile
+  photo1: "images/img2.jpg", // Screen 5: Your Beautiful Smile
   photo2: "images/photo2.jpg", // Screen 6: Full-length polaroid
   photo3: "images/photo3.jpg", // Screen 7: Happy Birthday floral frame
 };
