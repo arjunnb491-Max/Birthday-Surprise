@@ -261,30 +261,14 @@ document.addEventListener("DOMContentLoaded", () => {
     showScreen(1);
   });
 
-  // 7. Optional background music toggle (off by default)
+  // 7. Continuous background music (starts on load or first tap, never turns off)
   const bgMusic = document.getElementById("bgMusic");
-  const musicToggle = document.getElementById("musicToggle");
-  const musicText = document.getElementById("musicText");
-  let musicPlaying = false;
-
-  musicToggle.addEventListener("click", async () => {
-    if (!musicPlaying) {
-      try {
-        await bgMusic.play();
-        musicPlaying = true;
-        musicToggle.classList.add("playing");
-        musicText.textContent = "Music: On";
-      } catch {
-        musicText.textContent = "Add audio/song.mp3";
-        setTimeout(() => {
-          musicText.textContent = "Music: Off";
-        }, 2000);
-      }
-    } else {
-      bgMusic.pause();
-      musicPlaying = false;
-      musicToggle.classList.remove("playing");
-      musicText.textContent = "Music: Off";
+  const startMusic = () => {
+    if (bgMusic && bgMusic.paused) {
+      bgMusic.play().catch(() => {});
     }
-  });
+  };
+  startMusic();
+  document.addEventListener("pointerdown", startMusic, { once: true });
+  document.addEventListener("click", startMusic, { once: true });
 });

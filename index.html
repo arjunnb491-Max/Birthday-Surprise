@@ -19,21 +19,10 @@
   <!-- Global Confetti & Floating Hearts Layer -->
   <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
 
-  <!-- Optional Background Music (off by default) -->
-  <!-- Place your MP3 at audio/song.mp3 -->
-  <audio id="bgMusic" loop preload="none">
+  <!-- Background Music (starts on load or first tap, plays continuously) -->
+  <audio id="bgMusic" autoplay loop preload="auto">
     <source src="audio/song.mp3" type="audio/mpeg" />
   </audio>
-  <button
-    class="music-toggle"
-    id="musicToggle"
-    type="button"
-    aria-label="Toggle background music"
-    title="Play or pause music"
-  >
-    <span class="music-icon" aria-hidden="true">🎵</span>
-    <span class="music-text" id="musicText">Music: Off</span>
-  </button>
 
   <!-- Gingham Viewport Wrapper -->
   <main class="gingham-stage">
